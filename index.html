@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sosmed Panel</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.box {
+  background: #1c1c1c;
+  padding: 20px;
+  width: 300px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+input, select, button {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  background: #00e676;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.logout {
+  background: #ff5252;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+p {
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+  <h2>Login Key</h2>
+  <input type="password" id="key" placeholder="Masukkan Key">
+  <button onclick="login()">Login</button>
+  <p id="loginMsg"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="box hidden" id="dashboard">
+  <h2>Suntik Sosmed</h2>
+
+  <select id="platform">
+    <option>Instagram</option>
+    <option>TikTok</option>
+    <option>YouTube</option>
+  </select>
+
+  <select id="service">
+    <option>Followers</option>
+    <option>Likes</option>
+    <option>Views</option>
+  </select>
+
+  <input type="text" id="link" placeholder="Username / Link">
+  <input type="number" id="jumlah" placeholder="Jumlah">
+
+  <button onclick="order()">Kirim Order</button>
+  <p id="orderMsg"></p>
+
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script>
+// ====== SET KEY LOGIN ======
+const KEY_VALID = "NOVA_USER_FREE 456789123";
+
+// LOGIN
+function login() {
+  const key = document.getElementById("key").value;
+  const msg = document.getElementById("loginMsg");
+
+  if (key === KEY_VALID) {
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+  } else {
+    msg.innerText = "Key salah!";
+    msg.style.color = "red";
+  }
+}
+
+// ORDER (SIMULASI)
+function order() {
+  const platform = document.getElementById("platform").value;
+  const service = document.getElementById("service").value;
+  const link = document.getElementById("link").value;
+  const jumlah = document.getElementById("jumlah").value;
+  const msg = document.getElementById("orderMsg");
+
+  if (!link || !jumlah) {
+    msg.innerText = "Data belum lengkap!";
+    msg.style.color = "orange";
+    return;
+  }
+
+  msg.innerText =
+    `Order ${service} ${platform} (${jumlah}) berhasil (SIMULASI)`;
+  msg.style.color = "#00e676";
+}
+
+// LOGOUT
+function logout() {
+  location.reload();
+}
+</script>
+
+</body>
+</html>
